@@ -110,6 +110,8 @@ jobs:
             org.opencontainers.image.created=${{ env.IMAGE_CREATED }}
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.url=https://github.com/${{ github.repository }}
+          # Recupere toujours l'image de base la plus recente (PHP 8.5.14+ avec correctifs de securite)
+          pull: true
           # Cache desactive pour toujours recuperer les derniers correctifs de securite
           # apt-get upgrade -y dans le Dockerfile necessite un build sans cache
           no-cache: true
